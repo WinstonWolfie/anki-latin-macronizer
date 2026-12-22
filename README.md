@@ -17,7 +17,7 @@ Add or remove Latin macrons in the active field of an Anki Desktop note. The dic
 
 **Amber highlights** mark words with more than one possible reading. Hover over an underlined vowel to see the alternatives. Click any underlined vowel to add or remove a macron, even in an unknown word. Each occurrence is independent.
 
-For example, enter **amo Roma**. The preview shows **amō Roma**. Click the **o** in Roma for **Rōma**, then click its final **a** for **Rōmā**. Select **Apply** to replace the field or **Cancel** to leave it unchanged. Highlights stay in the preview.
+Enter **Mala amo.** The preview shows **Mala amō.** with **Mala** highlighted as ambiguous. Click the first **a** in **Mala** to get **Māla amō.** (“I love apples.”). Click it again to remove the macron. Select **Apply** to replace the field or **Cancel** to leave it unchanged. Highlights stay in the preview.
 
 **Remove** immediately strips macrons from Latin vowels throughout the active field without asking for confirmation. Both commands preserve the field's underlying HTML markup. The preview shows plain text. Formatting inside a word may split it into separate dictionary lookups. Check mixed-language text and formulas carefully.
 
