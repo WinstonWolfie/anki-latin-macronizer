@@ -19,7 +19,7 @@ Add or remove Latin macrons in the active field of an Anki Desktop note. The dic
 
 For example, enter **amo Roma**. The preview shows **amō Roma**. Click the **o** in Roma for **Rōma**, then click its final **a** for **Rōmā**. Select **Apply** to replace the field or **Cancel** to leave it unchanged. Highlights stay in the preview.
 
-The removal command strips macrons from Latin vowels throughout the field after confirmation. Both commands preserve the field's underlying HTML markup. The preview shows plain text. Formatting inside a word may split it into separate dictionary lookups. Check mixed-language text and formulas carefully.
+**Remove** immediately strips macrons from Latin vowels throughout the active field without asking for confirmation. Both commands preserve the field's underlying HTML markup. The preview shows plain text. Formatting inside a word may split it into separate dictionary lookups. Check mixed-language text and formulas carefully.
 
 Change the shortcuts in **Tools → Add-ons → Anki Latin Macronizer → Config**. Use a single Qt key combination such as F8, or an empty string to disable a shortcut. Restart Anki after changing settings.
 
@@ -39,3 +39,7 @@ Python 3 and the standard library suffice for tests and packaging. The editor re
 To rebuild latin.db from the upstream data, clone the upstream repository into ../latin-macronizer, check out commit 81f95a10a46f394e43e0e45ab445c1e0fa2c06b5 and run python build.py before packaging.
 
 Distributed under the [GNU GPL v3](LICENSE).
+
+## Acknowledgments
+
+This project was vibed with GPT-6.3 Astra.

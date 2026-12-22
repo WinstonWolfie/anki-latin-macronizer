@@ -45,12 +45,30 @@ def review(editor, remove, data):
         tooltip("No Latin macrons found.")
         return
     identity = (getattr(editor, "nid", None), getattr(editor, "note", None))
+    if not remove and not confirm_add(editor, preview):
+        return
+    if preview.result() == original:
+        return
+    if identity != (getattr(editor, "nid", None), getattr(editor, "note", None)):
+        tooltip("The note changed. Please try again.")
+        return
+    editor.web.evalWithCallback("(() => {" + FIELD + """
+        const store = editor.fields[%d]?.editingArea?.content;
+        if (!store || store !== window.macronizerTarget || read(store) !== %s) return false;
+        store.set(%s);
+        editor.saveNow();
+        editor.fields[%d].editingArea.refocus();
+        return true;
+    })()""" % (index, json.dumps(original), json.dumps(preview.result()), index),
+        lambda ok: None if ok else tooltip("The field changed. Please try again."))
+
+
+def confirm_add(editor, preview):
     dialog = QDialog(editor.widget)
-    dialog.setWindowTitle("Remove macrons" if remove else "Anki Latin Macronizer")
+    dialog.setWindowTitle("Anki Latin Macronizer")
     dialog.resize(640, 360)
     layout = QVBoxLayout(dialog)
-    layout.addWidget(QLabel("Review the field before removing macrons." if remove else
-                           "Click a vowel to toggle its macron. Amber words have multiple readings."))
+    layout.addWidget(QLabel("Click a vowel to toggle its macron. Amber words have multiple readings."))
     output = QTextBrowser()
     output.setOpenLinks(False)
     layout.addWidget(output)
@@ -71,7 +89,7 @@ def review(editor, remove, data):
                 letter = match[0]
                 text = html.escape(letter)
                 style = "background-color:#ffdc88;color:#392700;" if i in ambiguous else ""
-                if not remove and toggle_vowel(letter) != letter:
+                if toggle_vowel(letter) != letter:
                     title = html.escape(ambiguous.get(i, "Toggle macron"))
                     text = (f'<a href="v:{i}:{match.start()}" title="{title}" '
                             f'style="{style}text-decoration:underline">{text}</a>')
@@ -89,8 +107,7 @@ def review(editor, remove, data):
         preview.parts[i] = word[:offset] + toggle_vowel(letter) + word[offset+len(letter):]
         render()
 
-    if not remove:
-        output.anchorClicked.connect(toggle)
+    output.anchorClicked.connect(toggle)
     render()
     buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok |
                                QDialogButtonBox.StandardButton.Cancel)
@@ -98,20 +115,7 @@ def review(editor, remove, data):
     buttons.accepted.connect(dialog.accept)
     buttons.rejected.connect(dialog.reject)
     layout.addWidget(buttons)
-    if not dialog.exec() or preview.result() == original:
-        return
-    if identity != (getattr(editor, "nid", None), getattr(editor, "note", None)):
-        tooltip("The note changed. Please try again.")
-        return
-    editor.web.evalWithCallback("(() => {" + FIELD + """
-        const store = editor.fields[%d]?.editingArea?.content;
-        if (!store || store !== window.macronizerTarget || read(store) !== %s) return false;
-        store.set(%s);
-        editor.saveNow();
-        editor.fields[%d].editingArea.refocus();
-        return true;
-    })()""" % (index, json.dumps(original), json.dumps(preview.result()), index),
-        lambda ok: None if ok else tooltip("The field changed. Please try again."))
+    return dialog.exec()
 
 
 class EditorKeys(QObject):
