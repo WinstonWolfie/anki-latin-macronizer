@@ -1,4 +1,4 @@
-﻿# Anki Macronizer
+﻿# Anki Latin Macronizer
 
 Add or remove Latin macrons in the active field of an Anki Desktop note. The dictionary runs offline. Your text stays on your computer.
 
@@ -21,7 +21,7 @@ For example, enter **amo Roma**. The preview shows **amō Roma**. Click the **o*
 
 The removal command strips macrons from Latin vowels throughout the field after confirmation. Both commands preserve the field's underlying HTML markup. The preview shows plain text. Formatting inside a word may split it into separate dictionary lookups. Check mixed-language text and formulas carefully.
 
-Change the shortcuts in **Tools → Add-ons → Anki Macronizer → Config**. Use a single Qt key combination such as F8, or an empty string to disable a shortcut. Restart Anki after changing settings.
+Change the shortcuts in **Tools → Add-ons → Anki Latin Macronizer → Config**. Use a single Qt key combination such as F8, or an empty string to disable a shortcut. Restart Anki after changing settings.
 
 ## Dictionary and limitations
 

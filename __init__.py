@@ -46,7 +46,7 @@ def review(editor, remove, data):
         return
     identity = (getattr(editor, "nid", None), getattr(editor, "note", None))
     dialog = QDialog(editor.widget)
-    dialog.setWindowTitle("Remove macrons" if remove else "Anki Macronizer")
+    dialog.setWindowTitle("Remove macrons" if remove else "Anki Latin Macronizer")
     dialog.resize(640, 360)
     layout = QVBoxLayout(dialog)
     layout.addWidget(QLabel("Review the field before removing macrons." if remove else
