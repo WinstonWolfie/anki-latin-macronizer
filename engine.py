@@ -10,6 +10,7 @@ tokens = re.compile(
     r"|\[sound:[^\]]*\]|\[latex\].*?\[/latex\]|&(?:#\w+|\w+);|(?:https?://|www\.)[^\s<>]+"
     r"|(?P<word>[^\W\d_][\w\u0300-\u036f]*)", re.I | re.S)
 plain = str.maketrans("āēīōūȳvj", "aeiouyui")
+short = str.maketrans("āēīōūȳĀĒĪŌŪȲ", "aeiouyAEIOUY")
 long = str.maketrans("aeiouyAEIOUY", "āēīōūȳĀĒĪŌŪȲ")
 
 
@@ -26,7 +27,7 @@ def readings(db, word):
     if not variants and word.lower().endswith(("que", "ve", "ne")):
         variants = masks(db, key[:-3 if key.endswith("que") else -2])
     return sorted({"".join(c.translate(long) if mask & (1 << i) else c
-                           for i, c in enumerate(word)) for mask in variants})
+                           for i, c in enumerate(word.translate(short))) for mask in variants})
 
 
 def remove_macrons(html):
@@ -49,6 +50,7 @@ class Preview:
     def __init__(self, html, remove=False):
         self.parts = []
         self.choices = []
+        self.ambiguous = {}
         if remove:
             self.parts.append(remove_macrons(html))
             return
@@ -63,7 +65,15 @@ class Preview:
                 self.parts.append(html[end:match.start()])
                 if len(options) > 1:
                     self.choices.append((len(self.parts), word, options))
-                self.parts.append(options[0] if len(options) == 1 else word)
+                if options:
+                    letters = list(unicodedata.normalize("NFC", word))
+                    for offset, column in enumerate(zip(*options)):
+                        if len(set(column)) > 1:
+                            self.ambiguous[len(self.parts), offset] = " / ".join(options)
+                        elif column[0] in "āēīōūȳĀĒĪŌŪȲ":
+                            letters[offset] = column[0]
+                    word = "".join(letters)
+                self.parts.append(word)
                 end = match.end()
             self.parts.append(html[end:])
         finally:

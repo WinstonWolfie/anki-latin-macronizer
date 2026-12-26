@@ -12,11 +12,21 @@ class LatinTests(unittest.TestCase):
 
     def test_ambiguity(self):
         p = Preview("Roma Roma")
-        self.assertEqual(p.result(), "Roma Roma")
+        self.assertEqual(p.result(), "Rōma Rōma")
         index, _, options = p.choices[1]
         self.assertIn("Rōmā", options)
         p.parts[index] = "Rōmā"
-        self.assertEqual(p.result(), "Roma Rōmā")
+        self.assertEqual(p.result(), "Rōma Rōmā")
+
+    def test_shared_macrons(self):
+        for word, expected in [("divina", "dīvīna"), ("divine", "dīvīne"),
+                               ("DIVINA", "DĪVĪNA"), ("divina\u0304", "dīvīnā")]:
+            p = Preview(word)
+            self.assertEqual(p.result(), expected)
+            self.assertEqual(set(p.ambiguous), {(1, 5)})
+        self.assertEqual(Preview("divina").ambiguous[1, 5], "dīvīna / dīvīnā")
+        self.assertEqual(set(Preview("Mala").ambiguous), {(1, 1), (1, 3)})
+        self.assertFalse(Preview("divinus").ambiguous)
 
     def test_remove(self):
         self.assertEqual(Preview("ĀĒĪŌŪȲ āēīōūȳ Vj", True).result(), "AEIOUY aeiouy Vj")

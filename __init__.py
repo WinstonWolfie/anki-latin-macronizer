@@ -68,11 +68,10 @@ def confirm_add(editor, preview):
     dialog.setWindowTitle("Anki Latin Macronizer")
     dialog.resize(640, 360)
     layout = QVBoxLayout(dialog)
-    layout.addWidget(QLabel("Click a vowel to toggle its macron. Amber words have multiple readings."))
+    layout.addWidget(QLabel("Click a vowel to toggle its macron. Hover over amber vowels for possible readings."))
     output = QTextBrowser()
     output.setOpenLinks(False)
     layout.addWidget(output)
-    ambiguous = {i: " / ".join(options) for i, _, options in preview.choices}
 
     def render():
         scroll = output.verticalScrollBar()
@@ -88,13 +87,12 @@ def confirm_add(editor, preview):
             for match in re.finditer(r".[\u0300-\u036f]*", part):
                 letter = match[0]
                 text = html.escape(letter)
-                style = "background-color:#ffdc88;color:#392700;" if i in ambiguous else ""
+                alternatives = preview.ambiguous.get((i, match.start()))
+                style = "background-color:#ffdc88;color:#392700;" if alternatives else ""
                 if toggle_vowel(letter) != letter:
-                    title = html.escape(ambiguous.get(i, "Toggle macron"))
+                    title = html.escape(alternatives or "Toggle macron")
                     text = (f'<a href="v:{i}:{match.start()}" title="{title}" '
                             f'style="{style}text-decoration:underline">{text}</a>')
-                elif style:
-                    text = f'<span style="{style}">{text}</span>'
                 pieces.append(text)
         output.setHtml('<div style="font-size:18pt;white-space:pre-wrap">' + "".join(pieces) + "</div>")
         scroll.setValue(position)
