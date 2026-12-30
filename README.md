@@ -4,6 +4,12 @@ Add or remove Latin macrons in the active field of an Anki Desktop note. The dic
 
 ## Install
 
+[Install from AnkiWeb](https://ankiweb.net/shared/info/599303434)
+
+In Anki Desktop, go to **Tools > Add-ons > Get Add-ons**, paste `599303434`, and click **OK**. Restart Anki.
+
+### Manual installation
+
 1. Download [LatinMacronizer.ankiaddon](https://github.com/WinstonWolfie/anki-latin-macronizer/releases/latest/download/LatinMacronizer.ankiaddon).
 2. In Anki Desktop, choose **Tools → Add-ons → Install from file** and select the download.
 3. Restart Anki. Click in a Latin field in the note editor.
